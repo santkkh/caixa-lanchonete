@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cantina do Byte | Caixa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Cantina do Byte</h1>
+        <p>Toque nos itens para montar o pedido. A partir de R$ 50,00 tem 10% de desconto.</p>
+    </header>
+
+    <main>
+        <section class="cardapio" aria-labelledby="titulo-cardapio">
+            <h2 id="titulo-cardapio">Cardápio</h2>
+            <div id="cardapio"></div>
+        </section>
+
+        <section class="comanda" aria-labelledby="titulo-comanda">
+            <h2 id="titulo-comanda">Comanda</h2>
+
+            <ul id="pedido"></ul>
+            <p id="vazio">Pedido vazio. Escolha um item no cardápio.</p>
+
+            <dl aria-live="polite">
+                <div><dt>Subtotal</dt><dd id="subtotal">R$ 0,00</dd></div>
+                <div><dt>Desconto</dt><dd id="desconto">R$ 0,00</dd></div>
+                <div class="total"><dt>Total</dt><dd id="total">R$ 0,00</dd></div>
+            </dl>
+
+            <form id="formulario" novalidate>
+                <fieldset>
+                    <legend>Pagamento</legend>
+                    <label><input type="radio" name="pagamento" value="Pix" checked> Pix</label>
+                    <label><input type="radio" name="pagamento" value="Cartão"> Cartão</label>
+                    <label><input type="radio" name="pagamento" value="Dinheiro"> Dinheiro</label>
+                </fieldset>
+
+                <div id="area-dinheiro" hidden>
+                    <label for="recebido">Valor recebido (R$)</label>
+                    <input type="text" id="recebido" inputmode="decimal" autocomplete="off">
+                    <p id="troco"></p>
+                </div>
+
+                <button type="submit">Fechar pedido</button>
+            </form>
+
+            <p id="mensagem" role="status"></p>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

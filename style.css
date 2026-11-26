@@ -1,0 +1,227 @@
+:root {
+    --azulejo: #0d6b66;
+    --rejunte: #3b8a85;
+    --lousa: #25221f;
+    --mostarda: #ffc53d;
+    --papel: #ffffff;
+    --texto: #221f1c;
+    --pimenta: #b8321a;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* parede de azulejos */
+body {
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    line-height: 1.5;
+    color: var(--texto);
+    background-color: var(--azulejo);
+    background-image:
+        linear-gradient(var(--rejunte) 2px, transparent 2px),
+        linear-gradient(90deg, var(--rejunte) 2px, transparent 2px);
+    background-size: 56px 56px;
+    min-height: 100vh;
+    padding: 24px 16px 48px;
+}
+
+header,
+main {
+    max-width: 980px;
+    margin: 0 auto;
+}
+
+header {
+    background: var(--mostarda);
+    border-radius: 10px;
+    padding: 18px 24px;
+    margin-bottom: 24px;
+}
+
+h1 {
+    font-size: clamp(2rem, 7vw, 3.2rem);
+    line-height: 1.1;
+}
+
+h2 {
+    margin-bottom: 14px;
+}
+
+main {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+:focus-visible {
+    outline: 3px solid #3ea6ff;
+    outline-offset: 2px;
+}
+
+/* ---------- cardápio em lousa ---------- */
+.cardapio {
+    background: var(--lousa);
+    color: var(--papel);
+    border: 10px solid #8a5a33;
+    border-radius: 10px;
+    padding: 22px;
+}
+
+.item {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    width: 100%;
+    padding: 14px 6px;
+    background: none;
+    color: inherit;
+    border: 0;
+    border-radius: 4px;
+    font-size: 1.2rem;
+    text-align: left;
+}
+
+.item:hover {
+    background: #38332e;
+}
+
+.item:active {
+    background: #4a443d;
+}
+
+.item .pontos {
+    flex: 1;
+    border-bottom: 3px dotted #6d665e;
+}
+
+.item .preco {
+    color: var(--mostarda);
+    font-weight: bold;
+}
+
+/* ---------- comanda de papel ---------- */
+.comanda {
+    background: var(--papel);
+    padding: 22px 22px 34px;
+    font-family: "Courier New", "DejaVu Sans Mono", monospace;
+    /* borda serrilhada na parte de baixo */
+    -webkit-mask:
+        conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 20px 100% repeat-x;
+    mask:
+        conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 20px 100% repeat-x;
+}
+
+ul {
+    list-style: none;
+}
+
+#pedido li {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 10px;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px dashed #b5aea5;
+}
+
+.controles {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.controles button {
+    width: 32px;
+    height: 32px;
+    border: 2px solid var(--texto);
+    border-radius: 50%;
+    background: var(--papel);
+    font-weight: bold;
+}
+
+dl {
+    margin: 16px 0;
+}
+
+dl div {
+    display: flex;
+    justify-content: space-between;
+}
+
+dl .total {
+    font-size: 1.5rem;
+    font-weight: bold;
+    border-top: 3px double var(--texto);
+    margin-top: 8px;
+    padding-top: 8px;
+}
+
+fieldset {
+    border: 0;
+    margin-bottom: 12px;
+}
+
+legend {
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+fieldset label {
+    display: inline-block;
+    margin-right: 14px;
+    padding: 4px 0;
+}
+
+#recebido {
+    display: block;
+    width: 100%;
+    padding: 8px;
+    margin: 4px 0;
+    font: inherit;
+    font-size: 1.2rem;
+    border: 2px solid var(--texto);
+    border-radius: 4px;
+}
+
+#troco {
+    min-height: 1.5em;
+    margin-bottom: 8px;
+}
+
+form button {
+    width: 100%;
+    padding: 14px;
+    background: var(--pimenta);
+    color: var(--papel);
+    border: 0;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+form button:hover {
+    background: #9c2a15;
+}
+
+#mensagem {
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+#mensagem.erro {
+    color: var(--pimenta);
+}
+
+@media (max-width: 760px) {
+    main {
+        grid-template-columns: 1fr;
+    }
+}
